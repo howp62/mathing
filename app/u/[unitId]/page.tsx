@@ -18,7 +18,7 @@ export default async function UnitPage({ params, searchParams }: { params: Promi
   // 관심사 맞춤 질문은 세트와 따로 검수한다. 검수 전(draft)이면 실제 사이트에서는 넘기지 않는다(세트 공개와 같은 규칙)
   const prompts: Record<string, string> = isOpen(set.interestPromptsStatus ?? 'draft') ? { ...set.interestPrompts } : {};
   return (
-    <Plain>
+    <Plain wide>
       <UnitFlow
         key={`${user.id}:${set.id}:${rewrite ? 're' : 'first'}`}
         userKey={user.id.slice(0, 8)}

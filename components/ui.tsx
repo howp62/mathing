@@ -53,7 +53,7 @@ const I_ME = (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeW
 /** 아래 탭이 있는 학생 화면 틀 */
 export function Shell({ tab, children }: { tab: 'units' | 'notes' | 'me'; children: React.ReactNode }) {
   return (
-    <div className="app tabbed">
+    <div className={`app tabbed${tab !== 'me' ? ' app-wide' : ''}`}>
       <main className="page">{children}</main>
       <nav className="tabs" aria-label="메뉴">
         <a href="/home" className={tab === 'units' ? 'on' : ''} aria-current={tab === 'units' ? 'page' : undefined}>{I_UNITS}단원</a>
@@ -65,6 +65,6 @@ export function Shell({ tab, children }: { tab: 'units' | 'notes' | 'me'; childr
 }
 
 /** 탭 없는 화면 틀(가입, 단원 활동 등) */
-export function Plain({ children }: { children: React.ReactNode }) {
-  return <div className="app"><main className="page">{children}</main></div>;
+export function Plain({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
+  return <div className={`app${wide ? ' app-wide' : ''}`}><main className="page">{children}</main></div>;
 }

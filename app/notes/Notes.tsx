@@ -69,14 +69,14 @@ function MapPath({ items, catalog }: { items: Item[]; catalog: Catalog }) {
           {group.points.map((p) => {
             const item = items.find((n) => n.unitId === p.id);
             return item ? (
-              <g key={p.id}>
+              <a key={p.id} href={`#note-${p.id}`} aria-label={`${p.unit} 연결 글 읽기`}>
                 <title>{`${group.subject} · ${p.unit} · ${item.interest}`}</title>
                 <line x1={p.x} y1={p.y} x2={p.x} y2={p.y - 38} stroke="#C8553D" strokeWidth="1.5" />
                 <rect x={p.x - 28} y={p.y - 58} width="56" height="20" rx="10" fill="#F6E3D8" />
                 <text x={p.x} y={p.y - 44} textAnchor="middle" fontSize="10" fontWeight="700" fill="#8A3B26">{item.interest.slice(0, 6)}</text>
                 <circle cx={p.x} cy={p.y} r="7" fill="#2F4D7A" />
                 <text x={p.x} y={p.y + 22} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#2A2522">{p.unit.length > 7 ? p.unit.slice(0, 6) + '…' : p.unit}</text>
-              </g>
+              </a>
             ) : <circle key={p.id} cx={p.x} cy={p.y} r="3.5" fill="#D8CCB7"><title>{`${group.subject} · ${p.unit} · 아직 없음`}</title></circle>;
           })}
         </g>
@@ -93,7 +93,7 @@ function MapBoard({ items, catalog }: { items: Item[]; catalog: Catalog }) {
           <div className="s">{s.subject}</div>
           {s.units.map((u) => {
             const d = items.find((n) => n.unitId === u.id);
-            return <div key={u.id} className={`t ${d ? 'd' : ''}`}>{u.unit}{d && <em>{d.interest}</em>}</div>;
+            return d ? <a key={u.id} className="t d" href={`#note-${u.id}`}>{u.unit}<em>{d.interest}</em></a> : <div key={u.id} className="t">{u.unit}</div>;
           })}
         </div>
       ))}
@@ -131,7 +131,8 @@ export function Notes({ items: initial, catalog, saved }: { items: Item[]; catal
 
   return (
     <>
-      <div className="map">
+      <div className="notebook-layout">
+      <div className="map" role="region" aria-label="연결지도" tabIndex={0}>
         <div className="mh">
           <h3>연결 지도</h3>
           <span className="seg" role="group" aria-label="지도 보기">
@@ -144,6 +145,7 @@ export function Notes({ items: initial, catalog, saved }: { items: Item[]; catal
         {map === 'path' ? <MapPath items={items} catalog={catalog} /> : <MapBoard items={items} catalog={catalog} />}
       </div>
 
+      <div className="notebook-entries">
       {!items.length && <p className="sub">아직 쓴 연결이 없어. <a className="link" href="/home">단원 탭</a>에서 시작해 봐.</p>}
       {items.some((n) => !n.re) && <div className="nudge">단원을 다 배웠다면, 처음 쓴 연결을 <b>다시 써 보자.</b> 배우고 나면 더 잘 보이는 게 있어.</div>}
 
@@ -152,7 +154,7 @@ export function Notes({ items: initial, catalog, saved }: { items: Item[]; catal
         const cur = v === 're' && n.re ? n.re : n.first;
         const up = n.pre && n.post && n.post > n.pre;
         return (
-          <article key={n.id} className="nitem">
+          <article key={n.id} id={`note-${n.unitId}`} tabIndex={-1} className="nitem">
             <div className="h"><b>{n.unit}</b><span className="muted">{n.subject}</span>{n.hidden && <span className="pill hide">숨겨졌어</span>}</div>
             <span className="rel">관련성 쓰기 전 {n.pre ?? '–'} → 쓰고 나서 <span className="up">{n.post ?? '–'}</span>{up ? ' ↑' : ''}</span>
             {n.re ? (
@@ -177,6 +179,8 @@ export function Notes({ items: initial, catalog, saved }: { items: Item[]; catal
           </article>
         );
       })}
+      </div>
+      </div>
       {toast && <div className="toast" role="status">{toast}</div>}
     </>
   );
