@@ -246,25 +246,31 @@ h2 { font-size: 17px; margin: 22px 0 8px; }
   .app.tabbed > .tabs { top: 0; bottom: auto; border-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 0; }
   .app-wide > .tabs { width: calc(100% - 64px); max-width: 1120px; }
   .app.tabbed > .tabs a { flex-direction: row; justify-content: center; gap: 8px; font-size: 15px; min-height: 64px; padding: 16px; }
-  .subject-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+  .subject-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+  .subject-grid > section { flex: 0 1 calc((100% - 28px) / 2); }
   #units { scroll-margin-top: 88px; }
   .app-wide .next { padding: 24px; }
-  .flow-examples > .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .app-wide .next-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+  .app-wide .next .other { margin-left: 0; }
+  .flow-examples > .deck { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .flow-examples > .deck > .mcard { flex: 0 1 calc((100% - 12px) / 2); }
   .flow-narrow { max-width: 680px; margin: 0 auto; }
-  .app-wide .scale { max-width: 440px; }
+  .app-wide .scale { max-width: 440px; margin-left: auto; margin-right: auto; }
+  .app-wide .scale-lbl { max-width: 440px; margin-left: auto; margin-right: auto; }
+  .app-wide .chips, .app-wide .frames, .app-wide .vtabs, .app-wide .nacts { justify-content: safe center; }
   .writing-layout { display: grid; grid-template-columns: minmax(340px, .85fr) minmax(0, 1.4fr); gap: 32px; align-items: start; margin-top: 20px; }
   .writing-reference { position: sticky; top: 16px; max-height: calc(100dvh - 40px); overflow-y: auto; scrollbar-gutter: stable; padding: 3px; }
   .writing-editor { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
   .writing-editor .field textarea { min-height: 120px; }
-  .write-flow > .foot { max-width: 640px; margin-left: auto; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .write-flow > .foot { max-width: 640px; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
   .notebook-layout { display: grid; grid-template-columns: minmax(340px, .85fr) minmax(0, 1.4fr); gap: 28px; align-items: start; }
   .notebook-layout > .map { position: sticky; top: 88px; max-height: calc(100dvh - 108px); overflow-y: auto; scrollbar-gutter: stable; }
   .nitem { scroll-margin-top: 88px; }
-  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  .gallery-grid > .post { margin-bottom: 0; }
+  .gallery-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; align-items: flex-start; }
+  .gallery-grid > .post { flex: 0 1 calc((100% - 16px) / 2); margin-bottom: 0; }
 }
 @media (min-width: 1200px) {
-  .flow-examples > .deck { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow-examples > .deck > .mcard { flex-basis: calc((100% - 24px) / 3); }
 }
 
 /* ---------- 읽는 문서 ---------- */

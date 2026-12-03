@@ -21,15 +21,17 @@ export default async function Home() {
             <div className="k">{wroteAny ? '순서대로 보면 다음은' : '처음이라면 여기서 시작해'}</div>
             <div className="v">{next.unit}</div>
             <div className="s">{next.subject} · 5~10분</div>
-            <a className="go" href={`/u/${next.id}`}>나와 수학 연결하기 ›</a>
-            <a className="other" href="#units">다른 단원 고르기 ↓</a>
+            <div className="next-actions">
+              <a className="go" href={`/u/${next.id}`}>나와 수학 연결하기 ›</a>
+              <a className="other" href="#units">다른 단원 고르기 ↓</a>
+            </div>
           </>
         ) : (
           <>
             <div className="k">열린 단원은 다 썼어</div>
             <div className="v">배우고 나서 다시 써 보자</div>
             <div className="s">새 단원은 준비되는 대로 열려.</div>
-            <a className="go" href="/notes">내 노트에서 다시 쓰기 ›</a>
+            <div className="next-actions"><a className="go" href="/notes">내 노트에서 다시 쓰기 ›</a></div>
           </>
         )}
       </section>
