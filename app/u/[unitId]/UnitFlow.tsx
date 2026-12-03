@@ -30,7 +30,16 @@ function Scale({ value, onChange }: { value: number | null; onChange: (n: number
 
 export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; profile: Profile; rewrite: Rewrite; userKey: string }) {
   const router = useRouter();
+  const recallDetails = useRef<HTMLDetailsElement>(null);
   const [step, setStep] = useState<Step>(rewrite ? 'write' : 'pre');
+  useEffect(() => {
+    if (step !== 'write') return;
+    const media = window.matchMedia('(min-width: 960px)');
+    const sync = () => { if (recallDetails.current) recallDetails.current.open = media.matches; };
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, [step]);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
@@ -197,7 +206,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
     </div>
   );
   const recall = (
-    <details className="recall">
+    <details ref={recallDetails} className="recall">
       <summary>예시와 다른 질문 더 보기<small>예시 하나를 골라 네 이야기로 바꿔 써도 돼.</small></summary>
       <div className="in">
         <h3>{picked.none ? '예시 카드' : '네 관심사 예시'}</h3>
@@ -209,7 +218,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
   );
 
   if (step === 'pre') return (
-    <div>{header}
+    <div className="flow-narrow">{header}
       <h1>시작하기 전에 하나만</h1>
       <p className="sub">&ldquo;{set.unit}&rdquo;{unitJ.slice(set.unit.length)} 내 생활과 이어져 있다고 느껴?</p>
       <Scale value={pre} onChange={setPre} />
@@ -222,7 +231,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
   );
 
   if (step === 'intro') return (
-    <div>{header}
+    <div className="flow-examples">{header}
       <h1>{set.unit}{josa(set.unit, '은/는').slice(set.unit.length)} 어디서 나올까?</h1>
       <p className="sub">아래로 내려 봐.</p>
       <div className="deck">{intro.map((e) => <ExampleCardView key={e.id} card={e} />)}</div>
@@ -232,7 +241,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
 
   if (step === 'interests') {
     if (!editProfile) return (
-      <div>{header}
+      <div className="flow-narrow">{header}
         <h1>관심사는 이대로 갈까?</h1>
         <p className="sub">지난번에 고른 걸 기억해 뒀어.</p>
         <div className="card">
@@ -247,7 +256,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
     );
     const customs = interests.filter((t) => !(INTERESTS as readonly string[]).includes(t));
     return (
-      <div>{header}
+      <div className="flow-narrow">{header}
         <h1>요즘 관심 있는 건?</h1>
         <p className="sub">좋아하는 걸 골라 줘. 여러 개 골라도 되고, 다음에도 쓸 수 있게 기억해 둘게.</p>
         <div className="chips">
@@ -269,7 +278,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
   }
 
   if (step === 'examples') return (
-    <div>{header}
+    <div className="flow-examples">{header}
       <h1>네 관심사로 보면</h1>
       <p className="sub">{picked.none ? <>네가 고른 관심사의 예시는 아직 없어. 다른 예시에서 힌트를 찾아보자.</> : `${interests.join(', ')}에 수학이 어떻게 쓰이는지 살펴보자.`}</p>
       <div className="deck">{picked.cards.map((e) => <ExampleCardView key={e.id} card={e} />)}</div>
@@ -278,7 +287,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
   );
 
   if (step === 'think') return (
-    <div>{header}
+    <div className="flow-narrow">{header}
       <h1>어떤 질문으로 써 볼까?</h1>
       <p className="sub">{hasMine ? '네 관심사에 맞는 질문부터 볼게. ' : ''}질문을 넘겨 보고, 써 보고 싶은 질문을 골라 줘. 고른 질문은 글을 쓰는 동안에도 보여 줄게.</p>
       <div className="card think" aria-live="polite">
@@ -296,6 +305,8 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
     <div className="write-flow">{header}
       <h1>{rewrite ? '배우고 나서 다시 써 보자' : '나만의 연결 쓰기'}</h1>
       {rewrite && <p className="sub">처음 쓴 글을 불러왔어. 더 구체적으로 고쳐 봐. 처음 연결은 노트에 그대로 남아.</p>}
+      <div className="writing-layout">
+      <div className="writing-reference" role="region" aria-label="질문과 예시" tabIndex={0}>
       {writingQuestion && (
         <aside className="writing-question" aria-label="글쓰기 질문">
           <div className="writing-question-head">
@@ -306,6 +317,8 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
         </aside>
       )}
       {recall}
+      </div>
+      <div className="writing-editor">
       <div className="chips" role="group" aria-label="쓰는 방식">
         <button type="button" className={`chip sm ${!free ? 'on' : ''}`} aria-pressed={!free} onClick={() => setFree(false)}>세 질문에 나눠 쓰기</button>
         <button type="button" className={`chip sm ${free ? 'on' : ''}`} aria-pressed={free} onClick={() => setFree(true)}>한 칸에 자유롭게</button>
@@ -330,6 +343,8 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
       )}
       <p className="muted">쓰던 글은 이 기기에 잠깐 보관돼. 로그아웃하면 지워져.</p>
       {err}
+      </div>
+      </div>
       {foot(<button className="btn" disabled={!hasText} onClick={finishWriting}>다 썼어</button>)}
     </div>
   );
@@ -337,7 +352,7 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
   // 저장
   const preview = free ? [freeText] : answers.map((a, i) => (i === 2 && concepts.length ? (a ? `${a} (${concepts.join(', ')})` : concepts.join(', ')) : a));
   return (
-    <div>{header}
+    <div className="flow-narrow">{header}
       <h1>이렇게 저장할게</h1>
       <div className="post"><div className="head"><span className="tag">{interest || '관심사'}</span></div><Rows answers={preview} free={free} /></div>
       {interests.length > 1 && (

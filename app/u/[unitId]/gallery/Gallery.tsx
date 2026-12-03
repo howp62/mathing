@@ -58,6 +58,7 @@ export function Gallery({ unitId, initial, tags, saved }: { unitId: string; init
           {tags.map((t) => <button key={t} type="button" className={`chip sm ${filter === t ? 'on' : ''}`} aria-pressed={filter === t} onClick={() => choose(t)}>{t}</button>)}
         </div>
       )}
+      <div className="gallery-grid">
       {posts.map((p) => (
         <article key={p.id} className={`post ${p.featured ? 'rec' : ''}`}>
           <div className="head">
@@ -79,6 +80,7 @@ export function Gallery({ unitId, initial, tags, saved }: { unitId: string; init
           </div>
         </article>
       ))}
+      </div>
       {others.length === 0 && <p className="muted" style={{ textAlign: 'center', margin: '24px 0' }}>{filter ? '이 관심사로 쓴 연결은 아직 없어.' : '아직 공유된 연결이 없어. 네가 첫 번째야!'}</p>}
       {more && <button className="btn ghost" disabled={pending} onClick={() => fetchPage(posts.filter((p) => !p.mine).length, filter, true)}>{pending ? '불러오는 중…' : '더 보기'}</button>}
 

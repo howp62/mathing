@@ -34,7 +34,7 @@ export default async function Home() {
         )}
       </section>
 
-      <div id="units">
+      <div id="units" className="subject-grid">
         {subjects.map((s) => (
           <section key={s.subject}>
             <div className="subj">{s.subject}</div>

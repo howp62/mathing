@@ -232,6 +232,40 @@ h2 { font-size: 17px; margin: 22px 0 8px; }
 .grid16 .t.d { border: 0; background: var(--primary); color: #fff; }
 .grid16 .t.d em { display: block; font-style: normal; font-size: 10.5px; opacity: .9; margin-top: 3px; }
 .grid16 .s { grid-column: 1 / -1; font-size: 11px; font-weight: 800; color: var(--ink-3); margin-top: 4px; }
+.grid16 a.t { text-decoration: none; }
+.map svg a:focus-visible { outline: 2px solid var(--primary); }
+.nitem { scroll-margin-top: 20px; }
+.nitem:target { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.writing-reference, .writing-editor, .notebook-entries, .gallery-grid > *, .subject-grid > * { min-width: 0; }
+
+/* PC에서는 읽는 칸과 쓰는 칸을 나란히 둔다. 휴대폰의 순서와 입력 상태는 그대로 둔다. */
+@media (min-width: 960px) {
+  .app-wide { width: calc(100% - 64px); max-width: 1120px; }
+  .app.tabbed { padding-top: 72px; }
+  .app.tabbed .page { padding-bottom: 32px; }
+  .app.tabbed > .tabs { top: 0; bottom: auto; border-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 0; }
+  .app-wide > .tabs { width: calc(100% - 64px); max-width: 1120px; }
+  .app.tabbed > .tabs a { flex-direction: row; justify-content: center; gap: 8px; font-size: 15px; min-height: 64px; padding: 16px; }
+  .subject-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+  #units { scroll-margin-top: 88px; }
+  .app-wide .next { padding: 24px; }
+  .flow-examples > .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .flow-narrow { max-width: 680px; margin: 0 auto; }
+  .app-wide .scale { max-width: 440px; }
+  .writing-layout { display: grid; grid-template-columns: minmax(340px, .85fr) minmax(0, 1.4fr); gap: 32px; align-items: start; margin-top: 20px; }
+  .writing-reference { position: sticky; top: 16px; max-height: calc(100dvh - 40px); overflow-y: auto; scrollbar-gutter: stable; padding: 3px; }
+  .writing-editor { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+  .writing-editor .field textarea { min-height: 120px; }
+  .write-flow > .foot { max-width: 640px; margin-left: auto; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .notebook-layout { display: grid; grid-template-columns: minmax(340px, .85fr) minmax(0, 1.4fr); gap: 28px; align-items: start; }
+  .notebook-layout > .map { position: sticky; top: 88px; max-height: calc(100dvh - 108px); overflow-y: auto; scrollbar-gutter: stable; }
+  .nitem { scroll-margin-top: 88px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .gallery-grid > .post { margin-bottom: 0; }
+}
+@media (min-width: 1200px) {
+  .flow-examples > .deck { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 /* ---------- 읽는 문서 ---------- */
 .doc h1 { font-size: 26px; }
