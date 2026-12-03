@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
+import { answerProblem } from '@/lib/answer-quality';
 import { saveProfile } from '@/app/actions/account';
 import { saveConnection } from '@/app/actions/connect';
 import { ExampleCardView, Rows } from '@/components/ui';
@@ -141,7 +142,8 @@ export function UnitFlow({ set, profile, rewrite, userKey }: { set: SetData; pro
     </div>
   );
   const finishWriting = () => {
-    if (finalAnswers.some((a) => a.includes(FRAME_BLANK))) return setError(`아직 채우지 않은 빈칸 ${FRAME_BLANK}이 있어. 채우거나 지워 줘.`);
+    const problem = answerProblem(finalAnswers);
+    if (problem) return setError(problem);
     go('save');
   };
 

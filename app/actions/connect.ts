@@ -1,11 +1,12 @@
 'use server';
 
 import { one, q } from '@/lib/db';
+import { answerProblem } from '@/lib/answer-quality';
 import { checkText } from '@/lib/filter';
 import { allow } from '@/lib/rate';
 import { isUuid, requireUser } from '@/lib/auth';
 import { galleryPage, openSet, type GalleryPost } from '@/lib/views';
-import { HIDE_AFTER_REPORTS, MAX_ANSWER, REPORTS_PER_DAY, REPORT_REASONS, SAVES_PER_DAY } from '@/lib/constants';
+import { HIDE_AFTER_REPORTS, REPORTS_PER_DAY, REPORT_REASONS, SAVES_PER_DAY } from '@/lib/constants';
 
 export type SaveInput = {
   unitId: string;
@@ -30,8 +31,8 @@ export async function saveConnection(input: SaveInput): Promise<{ error?: string
   const free = !!input.free;
   const raw = Array.isArray(input.answers) ? input.answers.map((a) => String(a ?? '').trim()) : [];
   const answers = free ? [raw[0] ?? ''] : [raw[0] ?? '', raw[1] ?? '', raw[2] ?? ''];
-  if (!answers.join('').trim()) return { error: '한 줄이라도 써 줘.' };
-  if (answers.some((a) => a.length > MAX_ANSWER)) return { error: `한 칸에 ${MAX_ANSWER}자까지 쓸 수 있어.` };
+  const problem = answerProblem(answers);
+  if (problem) return { error: problem };
   const concepts = (Array.isArray(input.concepts) ? input.concepts : []).map(String).filter((c) => set.concepts.includes(c)).slice(0, 6);
   const why = checkText(answers.join('\n'));
   if (why) return { error: `${why} 고친 다음 저장해 줘.` };

@@ -63,6 +63,12 @@ h2 { font-size: 17px; margin: 22px 0 8px; }
 .field small { display: block; color: var(--ink-3); font-size: 12px; margin-top: 5px; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin: 12px 0; }
 .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--primary); flex: none; }
+.privacy-dialog { width: min(680px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: 0 20px 20px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--paper); color: var(--ink); overflow-y: auto; }
+.privacy-dialog::backdrop { background: rgba(42, 37, 34, .5); }
+.privacy-dialog-head { position: sticky; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; padding: 12px 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.privacy-dialog-head h2 { margin: 0; font-size: 16px; }
+.privacy-dialog-head button { min-height: 44px; font-size: 13px; }
+.check .link { min-height: 44px; text-align: left; }
 .msg { padding: 10px 12px; border-radius: 12px; font-size: 14px; margin: 10px 0; }
 .msg.err { background: var(--danger-soft); color: var(--danger); }
 .msg.ok { background: var(--primary-soft); color: var(--primary-2); }
